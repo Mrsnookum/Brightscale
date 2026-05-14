@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo | BrightScale Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Smooth transition for the preview frame */
+        #demo-frame {
+            transition: all 0.4s ease-in-out;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .device-active {
+            color: #2563eb;
+            background: #eff6ff;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 h-screen flex flex-col overflow-hidden">
+
+    <nav class="bg-white p-4 flex justify-between items-center shadow-2xl z-50">
+        <div class="flex items-center gap-4">
+            <a href="index.html" class="text-slate-500 hover:text-blue-600 transition flex items-center gap-2 font-bold">
+                <i class="fas fa-arrow-left"></i> <span class="hidden sm:inline">Back to Site</span>
+            </a>
+            <div class="h-6 w-[1px] bg-slate-200"></div>
+            <div>
+                <h2 id="demo-title" class="font-black text-slate-800 uppercase tracking-tighter text-sm sm:text-base">Loading Platform...</h2>
+                <p id="demo-status" class="text-[10px] text-green-600 font-bold uppercase flex items-center gap-1">
+                    <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> Live Preview
+                </p>
+            </div>
+        </div>
+        
+        <div class="hidden lg:flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+            <button onclick="resizeFrame('100%')" class="device-btn p-2 px-4 rounded-lg font-bold text-xs device-active" id="btn-desktop">
+                <i class="fas fa-desktop mr-2"></i> Desktop
+            </button>
+            <button onclick="resizeFrame('768px')" class="device-btn p-2 px-4 rounded-lg font-bold text-xs text-slate-500" id="btn-tablet">
+                <i class="fas fa-tablet-alt mr-2"></i> Tablet
+            </button>
+            <button onclick="resizeFrame('375px')" class="device-btn p-2 px-4 rounded-lg font-bold text-xs text-slate-500" id="btn-mobile">
+                <i class="fas fa-mobile-alt mr-2"></i> Mobile
+            </button>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <a id="demo-cta" href="#" class="bg-blue-600 text-white px-5 sm:px-8 py-2.5 rounded-full font-bold shadow-lg hover:bg-blue-700 transition text-xs sm:text-sm">
+                Deploy This System
+            </a>
+        </div>
+    </nav>
+
+    <div class="flex-grow bg-slate-800 p-2 sm:p-6 flex justify-center overflow-hidden">
+        <div id="frame-container" class="w-full h-full bg-white rounded-t-2xl shadow-2xl overflow-hidden border-x border-t border-slate-700 transition-all duration-500">
+            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center bg-white z-10">
+                <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <p class="text-slate-400 font-bold animate-pulse uppercase tracking-widest text-xs">Connecting to Server...</p>
+            </div>
+            
+            <iframe id="demo-frame" src="" onload="document.getElementById('loader').style.display='none'"></iframe>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        const frame = document.getElementById('demo-frame');
+        const title = document.getElementById('demo-title');
+        const cta = document.getElementById('demo-cta');
+
+        // Real Configuration for your actual platforms
+        const platforms = {
+            multisaas: {
+                name: "Veltrix Multi-SaaS ISP Billing System",
+                url: "https://veltrix-isp.top",
+                message: "I am interested in the Veltrix Multi-SaaS ISP Billing System"
+            },
+            singleisp: {
+                name: "Single ISP Billing System",
+                url: "https://mrsnookum.github.io/Single_Billing-system/",
+                message: "I want to set up the Single ISP Billing System"
+            },
+            portfolio: {
+                name: "Brighton Professional Portfolio",
+                url: "https://mrsnookum.github.io/Brighton-Portfolio/",
+                message: "I want a Professional Portfolio similar to Brighton's"
+            },
+            retail: {
+                name: "Smart Retail & Billing System",
+                url: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1200",
+                message: "I am interested in the Smart Retail Billing System"
+            },
+            agriculture: {
+                name: "Farmer Marketplace Platform",
+                url: "https://images.unsplash.com/photo-1592982537447-6f2a6a0c3c8b?q=80&w=1200",
+                message: "I want to setup the Farmer Marketplace platform"
+            },
+            salon: {
+                name: "Salon Booking & Management",
+                url: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200",
+                message: "Help me setup the Salon Management system"
+            }
+        };
+
+        if (platforms[type]) {
+            const config = platforms[type];
+            title.innerText = config.name;
+            frame.src = config.url;
+            cta.href = `https://wa.me/254712153539?text=${encodeURIComponent(config.message)}`;
+        } else {
+            // Redirect to home if type is invalid
+            window.location.href = 'index.html';
+        }
+
+        // Frame Resizing Logic for Simulator
+        function resizeFrame(width) {
+            const container = document.getElementById('frame-container');
+            const btns = document.querySelectorAll('.device-btn');
+            
+            container.style.maxWidth = width;
+            
+            // UI Toggle logic
+            btns.forEach(b => {
+                b.classList.remove('device-active');
+                b.classList.add('text-slate-500');
+            });
+            event.currentTarget.classList.add('device-active');
+            event.currentTarget.classList.remove('text-slate-500');
+        }
+    </script>
+</body>
+</html>
